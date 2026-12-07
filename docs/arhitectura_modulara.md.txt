@@ -1,0 +1,21 @@
+# Arhitectura modulară a aplicației — BiblioDesk
+
+Aplicația desktop **Gestionarea unei biblioteci** este împărțită în **3 părți (module) separate**, astfel încât codul să fie organizat, ușor de modificat, iar interfața grafică să nu fie amestecată cu baza de date:
+
+## 1. Interfața grafică (Presentation Layer / UI)
+* **Ce este:** Partea vizuală a aplicației, pe care o vede și pe care dă click utilizatorul.
+* **Ce conține:** Ecranul principal cu catalogul de cărți (zona de căutare și filtre), fereastra pentru adăugarea unei cărți noi și fereastra pentru împrumuturi și retururi.
+* **Rol:** Afișează cărțile pe ecran și preia datele scrise în formulare, apoi le trimite mai departe spre verificare (nu lucrează direct cu baza de date).
+
+## 2. Logica aplicației (Business Logic Layer)
+* **Ce este:** „Creierul” aplicației, care face legătura dintre interfața grafică și baza de date.
+* **Ce conține:** Regulile după care funcționează biblioteca:
+  * verifică dacă o carte este liberă înainte să poată fi împrumutată;
+  * verifică să nu se introducă două cărți cu același cod ISBN;
+  * schimbă statusul cărții din *„Disponibilă”* în *„Împrumutată”* (și invers, la retur);
+  * verifică dacă cititorul a depășit termenul de predare.
+
+## 3. Stratul de date (Data Access Layer)
+* **Ce este:** Modulul care se ocupă strict de salvarea și citirea datelor din baza de date.
+* **Ce conține:** Comenzile de bază (adăugare, citire, modificare și ștergere) pentru tabelele **Cărți**, **Cititori** și **Împrumuturi**.
+* **Rol:** Păstrează datele în siguranță și le trimite către logica aplicației ori de câte ori sunt cerute.
