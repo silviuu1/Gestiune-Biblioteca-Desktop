@@ -11,7 +11,7 @@ Aplicație desktop pentru gestionarea unei biblioteci. Permite evidența cărți
 
 ## 2. Diagrama UML (Use Case)
 
-![Diagrama UML Use Case]
+![Diagrama UML Use Case](diagrams/UML.png)
 
 ## 3. Arhitectura modulară
 
